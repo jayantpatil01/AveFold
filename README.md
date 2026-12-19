@@ -11,7 +11,7 @@ A responsive, two-sided profile card built for the AveFold Software Engineer pra
 
 ## Run locally
 
-Open **index.html** in Chrome. Keep **Resume.pdf** beside it, including the capital R. The application runs without a build step, framework, package installation or API key.
+Open **index.html** in Chrome. Keep **profile.webp** and **Resume.pdf** beside it, including the capital R. The application runs without a build step, framework, package installation or API key.
 
 For the hosted behavior and Lighthouse tests, run this command from the project directory with Python 3 installed.
 
@@ -49,7 +49,7 @@ All HTML, CSS and JavaScript are in [index.html](index.html). The four skills on
 - **Theme and illustration.** CSS custom properties define both palettes. A seeded Canvas drawing keeps the same terrain in daylight and moonlight. A storage failure leaves the theme switch usable for the current visit.
 - **Navigation.** The Web Animations API rotates the card in two stages. Content switches while the card is edge-on so text stays readable. Reduced motion skips the rotation. Only the active face is exposed to keyboard navigation.
 - **Image export.** The export function clones the front, removes controls, embeds the canvas pixels and applies the current responsive styles. An SVG foreignObject carries the layout into a second canvas for PNG encoding. The image contains no interactive links.
-- **Portrait.** A 360 px WebP embedded in the page serves both the profile and export. [profile.jpg](profile.jpg) is the original source. Replacing that file alone does not change the embedded portrait.
+- **Portrait.** The card and hosted PNG export use [profile.webp](profile.webp). For direct file opening, the PNG exporter uses an embedded copy because browsers restrict local image access. When replacing the portrait, refresh the embedded WebP in contactImage as well.
 - **Local time.** Intl.DateTimeFormat uses Asia/Kolkata regardless of the visitor's time zone. The display updates at the next minute boundary.
 
 ## Testing and review
@@ -91,7 +91,7 @@ To repeat the accessibility checks, run axe on the front, open projects and run 
 | --- | --- |
 | Hiding the profile removed the only visible top-level heading. | Gave the project face its own H1 and each project an H2. Reran axe on both faces. |
 | The heading contrast check required review because the portrait extended beyond its circular mask. | Gave the name an explicit background and spacing. Checked both themes visually and reran axe. |
-| The local PNG exporter used a second copy of the original JPEG. | Embedded one optimized WebP and reused it for export. The HTML shrank from about 61 KB to 39 KB. |
+| Local browsers restrict exporting images loaded from disk. | The page uses the WebP portrait and keeps an embedded copy for offline PNG downloads. |
 | A separately drawn contact image drifted from the page layout. | Reused the profile DOM, removed action controls only in the clone and recalculated the export height. |
 | The flip and small-screen layout needed refinement. | Moved the transition to the entire card and adjusted short-screen spacing. Retested navigation, zoomed text and landscape widths. |
 
