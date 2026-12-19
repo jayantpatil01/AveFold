@@ -27,7 +27,7 @@ The profile, landscape and PNG export work offline. External websites require a 
 
 | Action | Expected behavior |
 | --- | --- |
-| Sun or moon | Switches the theme and redraws the landscape. The page follows the system setting until the visitor chooses a theme. |
+| Sun or moon | Switches the theme and redraws the landscape. Each visit or reload starts in light mode. |
 | Globe, GitHub and LinkedIn | Open the corresponding profiles in new tabs. |
 | View projects | Flips the card and moves focus to the project heading. Back to profile or Escape restores focus to the original button. |
 | Save contact | Downloads the current front as **Jayant-Patil-Contact.png** at twice the displayed dimensions, excluding the action buttons and theme toggle. |
@@ -46,7 +46,7 @@ The profile, landscape and PNG export work offline. External websites require a 
 All HTML, CSS and JavaScript are in [index.html](index.html). The four skills on the profile describe the developer. The card itself uses native browser APIs.
 
 - **Layout.** CSS Grid centers the card. Flexbox wraps controls and technology lists. Compact spacing helps on short displays, and longer content scrolls with the document. [See the 320 px mobile layout](docs/mobile.png).
-- **Theme and illustration.** CSS custom properties define both palettes. A seeded Canvas drawing keeps the same terrain in daylight and moonlight. A storage failure leaves the theme switch usable for the current visit.
+- **Theme and illustration.** CSS custom properties define both palettes. A seeded Canvas drawing keeps the same terrain in daylight and moonlight. The theme choice lasts for the current page only.
 - **Navigation.** The Web Animations API rotates the card in two stages. Content switches while the card is edge-on so text stays readable. Reduced motion skips the rotation. Only the active face is exposed to keyboard navigation.
 - **Image export.** The export function clones the front, removes controls, embeds the canvas pixels and applies the current responsive styles. An SVG foreignObject carries the layout into a second canvas for PNG encoding. The image contains no interactive links.
 - **Portrait.** The card and hosted PNG export use [profile.webp](profile.webp). For direct file opening, the PNG exporter uses an embedded copy because browsers restrict local image access. When replacing the portrait, refresh the embedded WebP in contactImage as well.
@@ -75,7 +75,7 @@ To repeat, open the local HTTP page in Chrome DevTools, select Lighthouse and Na
 | Layout | 44 checks across 11 viewport sizes, two faces and 100% / 200% root text size. No horizontal overflow detected. |
 | Keyboard | Tab reached the theme and portfolio controls. Space changed the theme. Enter opened projects. Escape returned focus to View projects. |
 | Touch and motion | Taps opened and closed projects. The animated flip and instant reduced-motion path both completed. |
-| Persistence | A manually selected dark theme survived a reload. |
+| Default theme | With the device set to dark mode, the card opened in light mode, switched to dark on request and returned to light on reload. |
 | PNG and PDF | Valid PNG downloads from HTTP and local file. Hosted PDF download matched the original bytes. Local PDF opened in a new tab. |
 | Clipboard | Verified successful copying and simulated unavailable clipboard access to check the selection fallback. |
 | External destinations | The portfolio and all three live project URLs returned HTTP 200. This checks availability only. |

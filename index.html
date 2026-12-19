@@ -1,18 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jayant Patil · Full Stack Developer</title>
 <meta name="description" content="Jayant Patil, a full stack developer based in Nagpur, India. Explore my projects and save my contact details.">
 <link rel="icon" href="data:,">
-<script>
-  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-  let preference;
-  try { preference = localStorage.getItem('jayant-theme'); } catch {}
-  if (!['light','dark'].includes(preference)) preference = null;
-  document.documentElement.dataset.theme = preference || (systemTheme.matches ? 'dark' : 'light');
-</script>
 <style>
 :root {
   color-scheme: light;
@@ -420,11 +413,8 @@ function setTheme(mode) {
 }
 setTheme(document.documentElement.dataset.theme);
 $('#theme').onclick=()=>{
-  preference=document.documentElement.dataset.theme==='dark'?'light':'dark';
-  setTheme(preference);
-  try { localStorage.setItem('jayant-theme',preference); } catch {}
+  setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 };
-systemTheme.onchange=event=>{if(!preference) setTheme(event.matches?'dark':'light')};
 
 const localTime=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'});
 function updateClock() {
