@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jayant Patil · Full Stack Developer</title>
+<meta name="description" content="Jayant Patil, a full stack developer based in Nagpur, India. Explore my projects and save my contact details.">
+<link rel="icon" href="data:,">
+<script>
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  let preference;
+  try { preference = localStorage.getItem('jayant-theme'); } catch {}
+  if (!['light','dark'].includes(preference)) preference = null;
+  document.documentElement.dataset.theme = preference || (systemTheme.matches ? 'dark' : 'light');
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --page:#f4f3ef; --paper:#fff; --ink:#1c1c20; --body:#484850; --muted:#61616b;
+  --edge:#e6e5e3; --soft:#f7f7f6; --hover:#ededec; --focus:#175bc4;
+  --shadow:0 20px 52px -20px #211f1c30,0 3px 10px #211f1c09;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --page:#111215; --paper:#1c1d21; --ink:#f6f6f7; --body:#d1d2da; --muted:#adafba;
+  --edge:#35363d; --soft:#26272d; --hover:#31323a; --focus:#8bcaff; --shadow:none;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {
+  margin:0; min-height:100vh; min-height:100svh; padding:24px 16px;
+  display:grid; place-items:center; background:var(--page); color:var(--ink);
+  font:1rem/1.5 "Segoe UI",system-ui,sans-serif;
+}
+main {
+  --pad:32px; width:min(100%,508px); min-width:0; overflow-wrap:anywhere;
+  border-radius:24px; background:var(--paper); box-shadow:var(--shadow);
+  outline:1px solid #88888824;
+}
+body,main,.portrait {transition:background-color .24s,color .24s,border-color .24s}
+button,a {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font:inherit; font-weight:500; text-decoration:none; color:inherit;
+  border:0; background:none; padding:0; cursor:pointer; touch-action:manipulation;
+  min-height:44px; border-radius:10px;
+  transition:background-color .16s,color .16s,transform .16s;
+}
+:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+button:hover,a:hover {background:var(--hover)}
+button:active,a:active {transform:scale(.97)}
+svg {width:20px;height:20px;flex:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+header {position:relative}
+canvas,.banner {display:block;width:100%;height:auto;border-radius:24px 24px 0 0;image-rendering:pixelated}
+.icon {width:44px;flex:none}
+#theme {position:absolute;top:16px;right:16px;border-radius:50%;background:var(--paper)}
+#theme:hover {background:var(--hover)}
+[data-theme=light] .sun,[data-theme=dark] .moon {display:none}
+.identity {display:flex;justify-content:space-between;align-items:flex-end;padding:0 var(--pad)}
+.portrait {
+  position:relative;margin-top:-56px;width:112px;height:112px;border:5px solid var(--paper);
+  border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#24232d;color:#ffdbad;
+}
+.portrait svg {width:56%;height:auto;fill:currentColor;stroke:none}
+/* Crop the passport print's white side margins while keeping the hairline in frame. */
+.portrait img {position:absolute;top:0;left:-24%;width:148%;height:148%;object-fit:cover;object-position:center top}
+nav {display:flex;gap:8px;margin-right:-8px}
+nav svg {width:23px;height:23px;fill:currentColor;stroke:none}
+#portfolio svg {fill:none;stroke:currentColor}
+section {padding:16px var(--pad) 0}
+main.turning {position:relative;will-change:transform}
+main.turning::after {
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  box-shadow:inset 0 0 0 1px #ffffff26;pointer-events:none;
+}
+main.turning #save {pointer-events:none}
+h1,h2,p,ul {margin:0}
+h1,h2 {font-size:2.25rem;font-weight:600;letter-spacing:-.045em;line-height:1.2}
+#profile h1 {
+  position:relative;padding:4px;margin:-4px;
+  background:var(--paper);transition:background-color .24s;
+}
+.role {font-size:1.125rem;font-weight:500;color:var(--body);margin-top:4px}
+.meta,.meta span,.skills,.skills li,.actions,footer {display:flex;align-items:center}
+.meta {gap:8px 16px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:.875rem}
+.meta span {gap:6px}
+.meta svg {width:16px;height:16px}
+#clock {font-variant-numeric:tabular-nums}
+.bio {margin:20px 0;line-height:1.55;color:var(--body);text-wrap:pretty}
+.skills {list-style:none;padding:0;gap:8px;flex-wrap:wrap}
+.skills li {gap:6px;background:var(--soft);border:1px solid var(--edge);padding:7px 8px;border-radius:8px;font-size:.875rem;font-weight:500}
+.skills svg {stroke:none}
+.actions {flex-wrap:wrap;gap:12px;margin:28px 0 24px;align-items:stretch}
+.actions>* {
+  flex:1 1 9rem;min-height:52px;padding:8px;gap:10px;font-size:.9375rem;font-weight:600;
+  border:1px solid var(--edge);box-shadow:0 2px 0 var(--edge);
+  transition:transform .16s,background-color .16s,box-shadow .16s;
+}
+.actions>*:is(:hover,:focus-visible) {transform:translateY(-2px);box-shadow:0 4px 0 var(--edge)}
+.actions>*:active {transform:translateY(2px);box-shadow:none}
+.actions .primary {
+  flex:1 0 100%;
+  background:#252339;color:#fff;justify-content:center;min-height:52px;
+  padding:12px 20px;font-size:1rem;border:0;--edge:#151426;
+}
+[data-theme=dark] .primary {background:#202347;--edge:#101122;outline:1px solid #505379}
+[data-theme=dark] .primary:focus-visible {outline:3px solid var(--focus)}
+.primary svg {transition:transform .16s}
+.primary:is(:hover,:focus-visible) svg {transform:translateX(4px)}
+.actions .pixel {width:24px;height:24px;stroke:none;shape-rendering:crispEdges}
+footer {margin:0 var(--pad);padding:12px 0;border-top:1px solid var(--edge);justify-content:space-between;color:var(--muted);font-size:.875rem}
+footer a {overflow-wrap:anywhere;min-width:0;justify-content:start}
+footer a:hover {background:none;color:var(--ink);text-decoration:underline}
+#status {position:fixed;bottom:16px;padding:8px 16px;border-radius:8px;background:var(--ink);color:var(--paper);font-size:.875rem;text-align:center}
+#status:empty {display:none}
+/* Keep the project list in the card, with one page-level scroll area. */
+.show-work header {display:flex;align-items:center;justify-content:space-between;padding:12px var(--pad) 0}
+.show-work canvas,.show-work .identity {display:none}
+.show-work #theme {position:static;background:var(--soft)}
+.show-work #theme:hover {background:var(--hover)}
+#back {padding:0 8px;margin-left:-8px;color:var(--body);font-size:.875rem}
+#projects {padding-top:12px}
+#projects h1 {font-size:1.75rem;margin-bottom:8px;letter-spacing:-.035em}
+.project {padding:16px 0 20px}
+.project + .project {border-top:1px solid var(--edge)}
+.project-heading,.project h2 {display:flex;align-items:center;gap:8px}
+.project-heading {flex-wrap:wrap;justify-content:space-between;row-gap:4px}
+.project h2 {font-size:1.125rem;line-height:1.3;letter-spacing:-.02em;font-weight:600;margin:0}
+.project h2 svg {stroke:none;width:32px;height:32px;shape-rendering:crispEdges}
+.live {font-size:.875rem;gap:4px;padding:0 8px;background:var(--soft);border:1px solid var(--edge)}
+.live:hover,.live:focus-visible {background:var(--hover)}
+.live svg {width:16px;height:16px;transition:transform .16s}
+.live:hover svg {transform:translate(2px,-2px)}
+.project p {margin:8px 0 12px;color:var(--body);text-wrap:pretty}
+.stack {display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;padding:0;font-size:.8125rem;font-weight:500;color:var(--muted)}
+.stack li {border-bottom:2px solid var(--edge);padding-bottom:2px}
+@media(max-width:400px) {
+  .project h2 {font-size:1rem}
+  .project h2 svg {width:24px;height:24px}
+  .live {font-size:.8125rem}
+}
+#save {background:#fff4e8;--edge:#efdbc7}
+#resume {background:#f1f0ff;--edge:#dedbf3}
+[data-theme=dark] #save {background:#362c29;--edge:#54403a}
+[data-theme=dark] #resume {background:#2c2c43;--edge:#444466}
+@media(max-width:500px) {
+  main {--pad:20px;border-radius:20px}
+  canvas,.banner {border-radius:20px 20px 0 0}
+  body {padding:16px 12px}
+  .portrait {width:96px;height:96px;margin-top:-48px}
+  h1 {font-size:2rem}
+  .skills li {padding:6px 8px;gap:4px;font-size:.8125rem}
+  .actions {gap:8px;margin:24px 0 20px}
+  .actions>* {font-size:.875rem;gap:6px}
+  footer {font-size:.8125rem}
+  .meta {gap:8px 12px;font-size:.8125rem}
+}
+@media(max-width:440px), (min-width:501px) and (max-width:535px) {
+  .skills {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skills li {justify-content:center}
+}
+@media(max-width:374px) {
+  main {--pad:16px}
+  .skills {gap:4px}
+  .skills li {padding:6px 4px}
+  .skills svg {width:16px;height:16px}
+  footer a svg {display:none}
+}
+@media(max-height:800px) {
+  body {padding-block:12px}
+  section {padding-top:12px}
+  .bio {margin:16px 0}
+  .actions {margin:20px 0}
+  footer {padding-block:8px}
+}
+@media(max-height:740px) {
+  body {padding-block:8px}
+  .portrait {width:88px;height:88px;margin-top:-44px}
+  section {padding-top:8px}
+  .meta {margin-top:8px}
+  .bio {margin:12px 0;line-height:1.45}
+  .actions {margin:16px 0;gap:8px}
+  .actions>*,.actions .primary {min-height:48px;padding-block:8px}
+  footer {padding-block:4px}
+}
+@media(max-width:350px) and (max-height:600px) {
+  .actions>* {flex-basis:8rem;padding-inline:4px;font-size:.8125rem}
+  .actions>*,.actions .primary {min-height:44px;padding-block:6px}
+  .actions .pixel {width:20px;height:20px}
+  .actions {margin:12px 0}
+  .bio {margin:8px 0}
+  h1 {font-size:1.75rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  * {transition:none!important;animation:none}
+  button,a,.primary svg,.live:hover svg {transform:none!important}
+}
+</style>
+</head>
+<body>
+<main aria-label="Jayant Patil’s profile card">
+  <header>
+    <button id="back" hidden><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to profile</button>
+    <canvas width="256" height="90" aria-hidden="true"></canvas>
+    <button class="icon" id="theme" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+  </header>
+  <div class="identity">
+    <div class="portrait">
+      <svg viewBox="0 0 15 9" aria-label="JP" role="img"><path d="M2 0h5v8H6v1H1V8H0V5h2v2h3V2H2ZM9 0h5v1h1v4h-1v1h-3v3H9Zm2 2v2h2V2Z" fill-rule="evenodd"/></svg>
+      <img width="360" height="360" src="data:image/webp;base64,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" alt="Jayant Patil" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true">
+    </div>
+    <nav aria-label="Portfolio and social profiles">
+      <a class="icon" id="portfolio" href="https://www.jayantpatil.online/" target="_blank" rel="noopener" aria-label="Jayant Patil’s portfolio (opens in new tab)" title="Visit portfolio">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+      </a>
+      <a class="icon" href="https://github.com/jayantpatil01" target="_blank" rel="noopener" aria-label="GitHub (opens in new tab)" title="GitHub">
+        <svg viewBox="0 0 24 24"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.1c-3.18.7-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.54-.29-5.21-1.27-5.21-5.65 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.58.23 2.74.11 3.03.73.8 1.18 1.82 1.18 3.07 0 4.39-2.68 5.36-5.22 5.64.41.35.78 1.05.78 2.12v3.12c0 .3.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg>
+      </a>
+      <a class="icon" href="https://www.linkedin.com/in/jayantpatil01/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in new tab)" title="LinkedIn">
+        <svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.5 8.5v10h3.2v-10ZM6.1 4a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 1 0 0-3.7ZM10 9.5v10h3.2v-5c0-3.2 3.7-3.4 3.7 0v5H20v-5.9c0-5.2-5.2-5.1-6.9-2.7V9.5Z"/></svg>
+      </a>
+    </nav>
+  </div>
+  <section id="profile">
+    <h1>Jayant Patil</h1>
+    <p class="role">Full Stack Developer</p>
+    <div class="meta">
+      <span><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Nagpur, India</span>
+      <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><time id="clock"></time></span>
+    </div>
+    <p class="bio">I build web apps from the database to the interface, with a focus on making complex data easy to use.</p>
+    <ul class="skills" aria-label="Technical skills">
+      <li><svg viewBox="-12 -12 24 24"><g stroke="#11a9cd" stroke-width="1.35"><ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/></g><circle r="2" fill="#11a9cd"/></svg>React</li>
+      <li><svg viewBox="0 0 24 24"><path fill="#529e43" d="M12 0 22.4 6v12L12 24 1.6 18V6Z"/><path fill="#72bd51" d="m12 0 10.4 18L12 24 1.6 6Z"/><path fill="#408438" d="M1.6 6v12L12 24Z"/></svg>Node.js</li>
+      <li><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="3" fill="#3178c6"/><path fill="white" d="M3 10h9v2H8.7v9H6.3v-9H3Zm17.7.4v2.3c-1.7-1-4.5-1.1-4.5.3 0 1.8 5.2 1.3 5.2 5 0 3.3-4.1 4-7.4 2.7v-2.5c2 1.5 4.9 1.6 4.9 0 0-1.8-5.1-1.5-5.1-5.1 0-2.9 3.6-4 6.9-2.7Z"/></svg>TypeScript</li>
+      <li><svg viewBox="0 0 24 24"><path fill="#087b9d" d="M2 5h20v14a10 4 0 0 1-20 0Z"/><ellipse cx="12" cy="5" rx="10" ry="4" fill="#35a8ca"/><path stroke="#fff" stroke-width="1.5" d="M2 10a10 4 0 0 0 20 0M2 15a10 4 0 0 0 20 0"/></svg>MySQL</li>
+    </ul>
+    <div class="actions">
+      <button class="primary" id="work" aria-controls="projects">
+        View projects <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+      <button id="save" title="Download contact card as a PNG image" aria-label="Save contact as a PNG image">
+        <svg class="pixel" viewBox="0 0 16 16">
+          <path fill="#553732" d="M3 1h10v1h1v12h-1v1H3v-1H2V2h1Z"/>
+          <path fill="#ffae73" d="M3 2h10v12H3Z"/>
+          <path fill="#ffe3ae" d="M4 2h8v11H4Z"/>
+          <path fill="#553732" d="M1 4h3v1H1zm0 4h3v1H1zm0 4h3v1H1zm6-8h3v3H7zM6 9h1V8h3v1h1v2H6Z"/>
+        </svg>
+        Save contact
+      </button>
+      <a id="resume" href="Resume.pdf" download="Jayant-Patil.pdf" title="Download resume (PDF)" hidden>
+        <svg class="pixel" viewBox="0 0 16 16">
+          <path fill="#383455" d="M2 1h9v1h1v1h1v1h1v11H2Z"/>
+          <path fill="#bbb3fa" d="M3 2h7v3h3v9H3Z"/>
+          <path fill="#f7f6ff" d="M3 2h6v4h3v7H3Z"/>
+          <path fill="#575086" d="M5 5h3v1H5zm0 3h6v1H5zm0 2h5v1H5z"/>
+        </svg>
+        <span>Download resume</span>
+      </a>
+    </div>
+  </section>
+  <section id="projects" hidden>
+    <h1 tabindex="-1">Selected projects</h1>
+    <article class="project">
+      <div class="project-heading">
+        <h2>
+          <svg viewBox="0 0 16 16">
+            <path fill="#663b32" d="M1 3h14v12H1z"/>
+            <path fill="#ffb570" d="M2 4h12v10H2z"/>
+            <path fill="#df784d" d="M2 7h12v1H2zm0 6h12v1H2z"/>
+            <path fill="#fff0be" d="M7 4h2v5H7zm-4 6h4v2H3z"/>
+          </svg>
+          FeedFlow
+        </h2>
+        <a class="live" href="https://feedflow.sbs/" target="_blank" rel="noopener" aria-label="Live site for FeedFlow (opens in new tab)">Live site</a>
+      </div>
+      <p>Wholesalers track stock across warehouses, issue invoices and reconcile delivery costs in one ERP system.</p>
+      <ul class="stack" aria-label="FeedFlow tech stack">
+        <li>React</li><li>TanStack Query</li><li>Node.js</li><li>Express.js</li><li>MySQL</li><li>Sequelize</li><li>WhatsApp API</li>
+      </ul>
+    </article>
+    <article class="project">
+      <div class="project-heading">
+        <h2>
+          <svg viewBox="0 0 16 16">
+            <path fill="#77283a" d="M5 1h6v1h2v2h1v1h1v6h-1v1h-1v2h-2v1H5v-1H3v-2H2v-1H1V5h1V4h1V2h2z"/>
+            <path fill="#e95653" d="M5 2h6v1h2v2h1v5h-1v2h-2v1H5v-1H3v-2H2V5h1V4h2z"/>
+            <path fill="#ff9981" d="M5 4h3v1H5zM4 5h2v2H4z"/>
+            <path fill="#fff1ce" d="M11 2h1v4h-1zM10 6h1v2h-1zM9 8h1v1H9zM7 9h2v1H7zM5 10h2v1H5zM2 11h3v1H2z"/>
+          </svg>
+          WCCL Auction Hub
+        </h2>
+        <a class="live" href="https://wcclauctionhub.online/" target="_blank" rel="noopener" aria-label="Live site for WCCL Auction Hub (opens in new tab)">Live site</a>
+      </div>
+      <p>Cricket teams bid on players in real time. Organizers run the auction and broadcast each bid to viewers.</p>
+      <ul class="stack" aria-label="WCCL Auction Hub tech stack">
+        <li>React</li><li>Node.js</li><li>Socket.IO</li><li>Upstash Redis</li><li>MySQL</li><li>Razorpay</li>
+      </ul>
+    </article>
+    <article class="project">
+      <div class="project-heading">
+        <h2>
+          <svg viewBox="0 0 16 16">
+            <path fill="#24534b" d="M1 14h1V4h2V1h8v3h2v10h1v1H1z"/>
+            <path fill="#84c9a8" d="M3 5h10v9H3zM5 2h6v3H5z"/>
+            <path fill="#24534b" d="M4 6h2v2H4zm3 0h2v2H7zm3 0h2v2h-2zM4 9h2v2H4zm6 0h2v2h-2zm-3 2h2v3H7z"/>
+            <path fill="#ffedb5" d="M6 3h4v1H6zm0 6h4v2H6z"/>
+          </svg>
+          Green City Inn
+        </h2>
+        <a class="live" href="https://jayantpatil.online/greencityinn/auth/login" target="_blank" rel="noopener" aria-label="Live site for Green City Inn (opens in new tab)">Live site</a>
+      </div>
+      <p>Guests can browse rooms and send booking inquiries. GitHub Actions automates deployment of the hotel site.</p>
+      <ul class="stack" aria-label="Green City Inn tech stack">
+        <li>React</li><li>Tailwind CSS</li><li>Node.js</li><li>Express.js</li><li>GitHub Actions</li>
+      </ul>
+    </article>
+  </section>
+  <footer>
+    <a id="email" href="mailto:patiljayant2023@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>patiljayant2023@gmail.com</a>
+    <button id="copy" class="icon" aria-label="Copy email address" title="Copy email"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg></button>
+  </footer>
+</main>
+<div role="status" id="status"></div>
+<script>
+const $ = selector => document.querySelector(selector);
+const email = $('#email').textContent;
+for (const link of document.querySelectorAll('.live')) {
+  link.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>');
+}
+document.querySelectorAll('svg:not([role])').forEach(icon => icon.setAttribute('aria-hidden','true'));
+
+// A repeatable pixel landscape keeps the same ridges and tree silhouettes at night.
+function landscape(night) {
+  const ctx = $('header canvas').getContext('2d');
+  let seed = 73;
+  function random(n) {
+    seed = (seed * 16807) % 2147483647;
+    return Math.floor(seed / 2147483647 * n);
+  }
+  function paint(color,x,y,w=1,h=1) {
+    ctx.fillStyle = '#' + color;
+    ctx.fillRect(Math.floor(x),Math.floor(y),w,h);
+  }
+  function disc(color,x,y,r) {
+    for(let i=-r;i<=r;i++) {
+      const width = Math.round(Math.sqrt(r*r-i*i));
+      paint(color,x-width,y+i,2*width+1);
+    }
+  }
+  const sky = night ? ['151938','202758','29356b','3a4981','515c93','746c9d']
+                    : ['ef8881','fa9480','ffa27f','ffb680','ffc888','ffda99'];
+  const light = night ? 'fcf3e0' : 'fff6c8';
+  sky.forEach((c,i)=>paint(c,0,i*10,256,10));
+  for(let i=0;i<80;i++) {
+    const x=random(256), y=random(45);
+    if(night) {
+      paint(i%3 ? '929ac9': light,x,y);
+      if(i%17===0) {paint(light,x-1,y,3);paint(light,x,y-1,1,3)}
+    }
+  }
+  disc(light,164,36,15);
+  if(night) disc(sky[2],171,29,13);
+  // Horizontal cloud banks with stepped, sunlit edges.
+  for(const [x,y,w] of [[-6,16,66],[39,27,65],[98,14,37],[188,21,48],[130,42,34],[3,38,36],[173,32,44]]) {
+    const top=night?'373f77':'ffccb0', edge=night?'52588b':'ffe1b2';
+    for(let i=0;i<w;i+=2) {
+      const height=Math.round((Math.sin(i/w*Math.PI)*(.62+.25*Math.sin(i*.28)))*w*.17)+random(2);
+      paint(top,x+i,y-height,2,height+1);
+    }
+    paint(edge,x-4,y,w+9);
+    paint(edge,x+6,y+2,Math.floor(w*.4));
+  }
+  const ridges = night ? ['464778','32365f','222543','11142a','090d1c']
+                      : ['e18973','bc6570','844e68','483954','252339'];
+  function ridge(points,color,base,rough) {
+    let j=1;
+    for(let x=0;x<256;x++) {
+      if(x>points[j][0]) j++;
+      const [a,b]=points[j-1], [c,d]=points[j];
+      const y=Math.floor(b+(d-b)*(x-a)/(c-a)+Math.sin(x*.6)+random(rough));
+      if(y<base) paint(color,x,y,1,base-y);
+    }
+  }
+  ridge([[0,25],[50,41],[83,30],[110,47],[125,40],[154,55],[198,37],[205,39],[246,19],[256,28]],ridges[0],61,2);
+  ridge([[0,32],[27,25],[69,47],[83,43],[125,57],[167,60],[198,47],[217,45],[256,24]],ridges[1],62,2);
+  ridge([[0,35],[64,51],[104,56],[141,62],[181,61],[223,50],[256,38]],ridges[2],63,3);
+  paint(night?'434f85':'f4a07d',0,63,256,27);
+  for(let i=0;i<240;i++) paint(i%2?ridges[1]:sky[4],random(256),63+random(27),random(12)+2);
+  for(let i=0;i<65;i++) paint(light,151+random(21),63+random(27),random(9)+1);
+  function pine(x,y,h,color) {
+    paint(color,x,y-h,1,h);
+    for(let i=3;i<h*.9;i++) {
+      const w=Math.floor((i*.17)*(0.55+(i%6)/9)+random(2));
+      paint(color,x-w,y-h+i,2*w+1);
+    }
+  }
+  for(let layer=0;layer<2;layer++) {
+    const color=ridges[3+layer];
+    for(let x=0;x<256;x++) {
+      const y=Math.floor((layer ? 101 : 78)-Math.abs(x-148)*(layer ? 0.32 : 0.19)+Math.sin(x/12)*2);
+      if(y>=90 || (!layer && y>68)) continue;
+      paint(color,x,y,1,90-y);
+      if(x%3===0) pine(x,y+2,random(11)+4,color);
+    }
+    const trees=layer?[[2,65,56],[17,69,43],[36,76,32],[224,82,33],[240,77,46],[254,78,59]]:[[27,57,32],[49,60,26],[58,62,19],[214,65,24],[233,63,29]];
+    for(const [x,y,h] of trees) pine(x,y,h,color);
+  }
+  for(const [x,y] of [[91,20],[102,24],[111,18],[119,27]]) {
+    paint(ridges[3],x-3,y,2);paint(ridges[3],x-1,y+1,3);paint(ridges[3],x+2,y,2);
+  }
+}
+function setTheme(mode) {
+  document.documentElement.dataset.theme=mode;
+  $('#theme').setAttribute('aria-pressed',String(mode==='dark'));
+  $('#theme').title=mode==='dark'?'Switch to light mode':'Switch to dark mode';
+  landscape(mode==='dark');
+}
+setTheme(document.documentElement.dataset.theme);
+$('#theme').onclick=()=>{
+  preference=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  setTheme(preference);
+  try { localStorage.setItem('jayant-theme',preference); } catch {}
+};
+systemTheme.onchange=event=>{if(!preference) setTheme(event.matches?'dark':'light')};
+
+const localTime=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'});
+function updateClock() {
+  const now=new Date();
+  $('#clock').dateTime=now.toISOString();
+  $('#clock').textContent=localTime.format(now)+' IST';
+  setTimeout(updateClock,60000-now.getTime()%60000);
+}
+updateClock();
+
+function displayFace(open) {
+  $('main').classList.toggle('show-work',open);
+  $('#back').hidden=!open;
+  $('#projects').hidden=!open;
+  $('#profile').hidden=open;
+  $(open?'#projects h1':'#work').focus({preventScroll:true});
+  if(open) window.scrollTo(0,0);
+  else $('#work').scrollIntoView({block:'nearest'});
+}
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let requestedWork=false;
+async function showWork(open) {
+  const card=$('main');
+  requestedWork=open;
+  if(card.classList.contains('turning') || open===card.classList.contains('show-work')) return;
+  if(reducedMotion.matches || !card.animate) {
+    displayFace(open);
+    return;
+  }
+
+  // Swap the contents edge-on so neither face ever reads backwards.
+  const direction=open ? -1 : 1;
+  function frame(angle,scale,light) {
+    return {
+      transform:`perspective(1500px) scale(${scale}) rotateY(${angle*direction}deg)`,
+      filter:`brightness(${light})`
+    };
+  }
+  const flat=frame(0,1,1);
+  card.classList.add('turning');
+  try {
+    await card.animate([flat,frame(36,.93,.96),frame(90,.86,.78)],
+      {duration:310,easing:'cubic-bezier(.42,0,.84,.72)'}).finished;
+    displayFace(open);
+    await card.animate([frame(-90,.86,.78),frame(-36,.93,.96),flat],
+      {duration:350,easing:'cubic-bezier(.16,.28,.58,1)'}).finished;
+  } finally {
+    card.classList.remove('turning');
+    if(requestedWork!==open) showWork(requestedWork);
+  }
+}
+$('#work').onclick=()=>showWork(true);
+$('#back').onclick=()=>showWork(false);
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && requestedWork) showWork(false);
+});
+
+let timeout;
+function notify(message) {
+  clearTimeout(timeout);
+  $('#status').textContent=message;
+  timeout=setTimeout(()=>$('#status').textContent='',2600);
+}
+$('#copy').onclick=async()=>{
+  try {
+    await navigator.clipboard.writeText(email);
+    notify('Email copied');
+  } catch {
+    const range=document.createRange();
+    range.selectNodeContents($('#email').lastChild);
+    const selection=getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    notify('Email selected. Use Copy to save it.');
+  }
+};
+// Render the visible front with the page's own CSS and current breakpoints.
+async function contactImage() {
+  const front=$('main');
+  const card=front.cloneNode(true);
+  card.querySelector('#projects').remove();
+  card.querySelector('.actions').remove();
+  card.querySelector('#theme').remove();
+  const footerGap=20;
+  card.querySelector('#profile').style.paddingBottom=footerGap+'px';
+  const portrait=card.querySelector('.portrait img');
+  portrait.removeAttribute('onload');
+
+  // A cloned canvas has no pixels. Embed the active landscape as an image.
+  const banner=new Image();
+  banner.src=$('header canvas').toDataURL();
+  banner.className='banner';
+  card.querySelector('canvas').replaceWith(banner);
+
+  const width=front.offsetWidth;
+  const height=Math.ceil(front.querySelector('.skills').getBoundingClientRect().bottom
+    - front.getBoundingClientRect().top + footerGap + front.querySelector('footer').getBoundingClientRect().height);
+  const theme=document.documentElement.dataset.theme;
+  const css=Array.from(document.querySelector('style').sheet.cssRules, rule=>{
+    if(rule instanceof CSSMediaRule) {
+      return matchMedia(rule.conditionText).matches
+        ? Array.from(rule.cssRules, item=>item.cssText).join('\n') : '';
+    }
+    return rule.cssText;
+  }).join('\n');
+  const wrapper=document.createElement('div');
+  wrapper.style.font=getComputedStyle(document.body).font;
+  wrapper.style.lineHeight='1.5';
+  wrapper.style.color=getComputedStyle(front).color;
+  const style=document.createElement('style');
+  style.textContent=css+'\nmain{box-shadow:none;outline:none} *{animation:none!important;transition:none!important}';
+  wrapper.append(style,card);
+
+  const output=document.createElement('canvas');
+  output.width=width*2;
+  output.height=height*2;
+  const markup=new XMLSerializer().serializeToString(wrapper);
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" data-theme="${theme}"
+    width="${output.width}" height="${output.height}" viewBox="0 0 ${width} ${height}">
+    <foreignObject width="100%" height="100%">${markup}</foreignObject></svg>`;
+  const snapshot=new Image();
+  snapshot.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  await snapshot.decode();
+  output.getContext('2d').drawImage(snapshot,0,0);
+  return output.toDataURL('image/png');
+}
+
+
+$('#save').onclick=async()=>{
+  if($('main').classList.contains('turning')) return;
+  const button=$('#save');
+  button.disabled=true;
+  try {
+    await document.fonts.ready;
+    const link=document.createElement('a');
+    await $('.portrait img').decode();
+    link.href=await contactImage();
+    link.download='Jayant-Patil-Contact.png';
+    link.click();
+    notify('PNG download started');
+  } catch {
+    notify('Could not create the image. Please try again.');
+  } finally {
+    button.disabled=false;
+  }
+};
+
+// The built-in PDF viewer can check local files even when fetch is restricted.
+if(location.protocol==='file:') {
+  if(navigator.pdfViewerEnabled) {
+    const probe=document.createElement('object');
+    probe.type='application/pdf';
+    probe.data=$('#resume').href;
+    probe.inert=true;
+    probe.style.cssText='position:absolute;width:1px;height:1px;opacity:0;pointer-events:none';
+    probe.onload=()=>{
+      const resume=$('#resume');
+      resume.removeAttribute('download');
+      resume.target='_blank';
+      resume.rel='noopener';
+      resume.querySelector('span').textContent='View resume';
+      resume.title='View resume (PDF, opens in a new tab)';
+      resume.hidden=false;
+      probe.remove();
+    };
+    probe.onerror=()=>probe.remove();
+    document.body.append(probe);
+  }
+} else {
+  async function findResume() {
+    for(const name of ['Resume.pdf','resume.pdf']) {
+      const response=await fetch(name,{method:'HEAD'});
+      if(response.ok && !response.headers.get('content-type')?.includes('text/html')) {
+        $('#resume').href=name;
+        $('#resume').hidden=false;
+        break;
+      }
+    }
+  }
+  findResume().catch(()=>{});
+}
+</script>
+</body>
+</html>
